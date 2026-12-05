@@ -23,6 +23,11 @@
 - **공고 출처 네 곳(32~35번)**: 마이홈포털(임대, PDF → AI 조건) + **청약홈(APT 분양, 구조화 필드)** + **서울시 청년안심주택 누리집**(공공·민간임대, PDF → AI 조건, 34번 — 접수 1~5일이라 대부분 금방 마감) + **SH 인터넷청약 게시판**(장기전세·행복주택·국민임대·매입임대 등, PDF → AI 조건, 35번). 청약홈 **민영 아파트는 규칙으로 판정**한다 — 권역 거주·청약통장 → 1순위(가입 기간·내 거주지 기준 예치금, 규제지역 요건) / 2순위, 특별공급(신혼·다자녀는 판정, 생애최초·신생아·노부모는 확인 필요), 공고 상세에 내 가점과 가점·추첨 비율. 공공분양·신혼희망타운(국민주택)은 아직 "확인 필요".
 - **배포: https://cheongyak.omaru.kr** (OMARU 서브도메인, 36번 — 예전 주소 cheongyak-main.vercel.app은 308로 넘어감) (Vercel Hobby, 함수 리전 서울 `icn1`)(27번). GitHub 저장소와 연결돼 **main에 push하면 자동 배포**된다. 환경변수는 Supabase 3개(URL·anon·service_role)만 넣었다.
   - Supabase Auth: Site URL = 배포 주소, Redirect URLs = 배포 주소 + `http://localhost:3000/**`(사용자가 대시보드에서). 배포·로컬 모두 로그인 뒤 제자리로 돌아오는 것을 확인했다.
+- **SEO·GEO(41번, 2026-12-05)**: `lib/seo.ts`(주소·설명·키워드·JSON-LD 도우미), layout metadataBase·canonical·OG·검색엔진 소유 확인 메타(`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`·`_BING_`·`_NAVER_`),
+  `robots.ts`(AI 크롤러 명시 허용, /admin·/api·/auth·/me·/dashboard·/onboarding·/notifications·/login·/signup 막음), `sitemap.ts`(접수 중 공고 전부, 1시간마다 갱신),
+  `/llms.txt`(서비스 설명·주택 유형·2026 소득표·접수 중 공고 목록), 홈 JSON-LD(Organization·WebSite·WebApplication·FAQPage), 공고 상세 설명·canonical·BreadcrumbList,
+  가점 계산기 FAQ(화면+FAQPage), 소득 계산기에 2026 가구원수별 50~150% 금액표. IndexNow 키 `public/352407cc0bde5b384f84dadb3e9e4195.txt`.
+  다시 제출: `node ~/tools/google-api/search-engines.mjs submit https://cheongyak.omaru.kr/ --indexnow-key 352407cc0bde5b384f84dadb3e9e4195`.
 - **지도**: 자리(placeholder)만 있고 실제 지도는 아직 안 붙음.
 - **청약핏(chan-hee1102/myhome)에서 가져온 것**(24번): 2026 소득기준표(2025 자리표시 값 교체), 청약 가점 84점 계산기 `/tools/gajeom`(민영 1순위 예치금 표 포함), 공고 상세 "지금 할 일"(접수처·방법·준비물·주말 마감 경고).
 - **다음으로 할 일 후보**: 배치 추출 완료 확인 후 관리자 검수, 통근 추천 기능 계속 개발, 경쟁률 데이터 조사, 관리자 큐 필터 탭 UI(지금은 집계 숫자만), 청약홈(민간 APT) 연동, 카카오맵 SDK, 이메일 발송 업체(Resend) 연결, (여유 생기면) Vercel Pro로 국내 리전 자동화.
@@ -1125,6 +1130,14 @@ otherRequirements로 넣는 경우가 있다. SH의 다른 임대(장기전세, 
 - **사용자 몫(구글 API로 못 바꿈)**: 구글 클라우드 콘솔 → OAuth 클라이언트 → "승인된 자바스크립트 원본"에 `https://cheongyak.omaru.kr`,
   `http://localhost:3000`. 안 넣으면 버튼을 그려도 `The given origin is not allowed for the given client ID`(403)로 막힌다 — 로컬에서 확인.
   그래서 Vercel에는 이 환경변수를 **원본 등록 확인 뒤에** 넣는다(그전까진 운영은 예전 방식 그대로).
+
+### 41. 검색·AI 노출 손질 (SEO·GEO) (2026-12-05)
+- 네이버 검색광고 키워드 도구로 검색량을 봤다: 청약홈 57만, LH임대주택 7.3만, 행복주택 6.1만, 청년안심주택 5.5만, 청년주택 5.4만, LH행복주택 4.8만, 청약 4.3만, LH청약 4.1만,
+  주택청약 2.7만, 서울청년주택 1.6만, 청년임대주택 1.4만, SH청약 1.2만, 공공임대주택 1만, 청약일정 6.5천, 주택청약1순위조건 5.3천, 청약가점계산기 1.5천.
+  '청약홈'은 기관 이름이라 노리지 않고, 공고 모음(LH 임대·행복주택·청년안심주택)과 계산기(가점·소득) 쪽 말을 제목·설명에 넣었다.
+- 그전엔 robots·sitemap·canonical·구조화 데이터가 하나도 없었다. 위 요약의 파일들을 추가.
+- sitemap·llms.txt는 쿠키가 필요 없어 `lib/data/public-announcements.ts`의 익명 Supabase 클라이언트로 읽는다(서버 클라이언트는 cookies()를 불러 정적 생성이 안 됨). DB가 안 되면 고정 화면만 낸다.
+- 공고 상세 제목은 「공고명 자격·순위 계산」, 설명은 기관·유형·지역·세대수·접수 기간 + 요약 두 줄.
 
 ## 아직 안 한 것 / 다음 단계 후보
 - **kr-relay 재배포**: 허용 목록에 soco.seoul.go.kr·www.i-sh.co.kr을 넣었지만 아직 배포 전(34·35번). 두 사이트는 먼저 직접 접속하므로

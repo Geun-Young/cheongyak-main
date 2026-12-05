@@ -12,11 +12,26 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 import { NextSteps } from "@/components/NextSteps";
 import { regulationText, saleScheduleRows } from "@/lib/sale-display";
 import { ButtonLink, Card, Chip, Container, cx } from "@/components/ui";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/seo";
 
 export async function generateMetadata(props: PageProps<"/announcements/[id]">): Promise<Metadata> {
   const { id } = await props.params;
   const a = await getAnnouncementById(id);
-  return { title: a ? a.title : "공고를 찾을 수 없어요" };
+  if (!a) return { title: "공고를 찾을 수 없어요", robots: { index: false } };
+  const path = `/announcements/${encodeURIComponent(a.id)}`;
+  const lines = displaySummary(a).slice(0, 2).join(" ");
+  const description =
+    `${a.agency.name} ${a.housingType} · ${a.district}${a.units > 0 ? ` · ${a.units.toLocaleString("ko-KR")}세대` : ""} · 접수 ${a.applyStart} ~ ${a.applyEnd}. ` +
+    (lines ? `${lines} ` : "") +
+    "내 조건으로 신청 자격과 예상 순위를 무료로 계산해 보세요.";
+  const title = `${a.title} 자격·순위 계산`;
+  return {
+    title,
+    description: description.slice(0, 300),
+    alternates: { canonical: path },
+    openGraph: { title, description: description.slice(0, 300), url: path, type: "article" },
+  };
 }
 
 function DeadlineBlock({ end, start }: { end: string; start: string }) {
@@ -54,6 +69,13 @@ export default async function AnnouncementDetailPage(props: PageProps<"/announce
 
   return (
     <Container className="py-6 md:py-10">
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "홈", path: "/" },
+          { name: "공고 찾기", path: "/announcements" },
+          { name: a.title, path: `/announcements/${encodeURIComponent(a.id)}` },
+        ])}
+      />
       <Link href="/announcements" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-3 hover:text-brand">
         <ArrowLeft size={16} /> 공고 목록
       </Link>

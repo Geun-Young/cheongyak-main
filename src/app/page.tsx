@@ -10,6 +10,8 @@ import { QuickFilter } from "@/components/QuickFilter";
 import { AnnouncementRow } from "@/components/AnnouncementRow";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ButtonLink, Card, Container } from "@/components/ui";
+import { JsonLd } from "@/components/JsonLd";
+import { ORG_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL, abs } from "@/lib/seo";
 
 const STEPS = [
   { Icon: SlidersHorizontal, title: "조건 5개 고르기", body: "사는 곳, 나이, 소득, 결혼, 집 유무. 30초면 돼요." },
@@ -48,8 +50,40 @@ export default async function LandingPage() {
     .filter((a): a is NonNullable<typeof a> => Boolean(a))
     .map((a) => ({ a, summary: matchAnnouncement(a, facts) }));
 
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: abs("/logo.png"),
+        parentOrganization: { "@type": "Organization", name: "OMARU", url: "https://omaru.kr" },
+      },
+      { "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: "ko-KR", description: SITE_DESCRIPTION, publisher: { "@id": ORG_ID } },
+      {
+        "@type": "WebApplication",
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web",
+        inLanguage: "ko-KR",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: 0, priceCurrency: "KRW" },
+        publisher: { "@id": ORG_ID },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={ld} />
       <section className="relative isolate overflow-hidden border-b border-line bg-surface">
         <Image
           src={hero}
