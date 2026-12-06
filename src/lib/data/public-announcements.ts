@@ -11,7 +11,7 @@ export async function getPublicAnnouncementList() {
   const todayKst = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
   const { data, error } = await supabase
     .from("announcements")
-    .select("id,title,housing_type,district,apply_start,apply_end,updated_at,announced_at")
+    .select("id,title,housing_type,region,agency_code,district,apply_start,apply_end,updated_at,announced_at")
     .eq("status", "published")
     .gte("apply_end", todayKst)
     .order("apply_end", { ascending: true })

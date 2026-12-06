@@ -2,6 +2,8 @@ import { getPublicAnnouncementList } from "@/lib/data/public-announcements";
 import { INCOME_100_BY_HOUSEHOLD, INCOME_TABLE_YEAR } from "@/lib/income";
 import { HOUSING_TYPE_HINT } from "@/lib/regions";
 import { SITE_DESCRIPTION, SITE_NAME, abs } from "@/lib/seo";
+import { AGENCY_PAGES, REGION_FULL, TYPE_GUIDES, regionHref, typeHref } from "@/lib/landing";
+import { REGIONS } from "@/lib/regions";
 
 /**
  * /llms.txt: ChatGPT·Claude·Perplexity 같은 AI 검색이 사이트를 빠르게 이해하도록 쓴 요약(llmstxt.org 형식).
@@ -44,7 +46,19 @@ ${SITE_NAME}은 한국의 무료 공공주택 공고 모음·자격 판정 서�
 - [청약 가점 계산기](${abs("/tools/gajeom")}): 무주택 기간(최대 32점)·부양가족(35점)·청약통장 가입 기간(17점)으로 민영 아파트 청약 가점 84점 만점 계산, 1순위 예치금 표
 - [소득 구간 계산기](${abs("/tools/income")}): 월 건강보험료로 도시근로자 월평균소득 대비 내 소득 구간(50·70·100·120·150%) 계산
 
-## 주택 유형
+## 주택 유형 (유형별 안내와 접수 중 공고)
+
+${TYPE_GUIDES.map((g) => `- [${g.headline}](${abs(typeHref(g))}): ${g.intro} ${g.who}`).join(NL)}
+
+## 지역별 공고
+
+${REGIONS.map((r) => `- [${REGION_FULL[r]} 임대주택·청약 공고](${abs(regionHref(r))})`).join(NL)}
+
+## 기관별 공고
+
+${AGENCY_PAGES.map((a) => `- [${a.headline}](${abs(`/agency/${a.slug}`)}): ${a.intro}`).join(NL)}
+
+## 주택 유형 한 줄 요약
 
 ${types}
 

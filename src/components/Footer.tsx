@@ -13,6 +13,11 @@ export function Footer() {
         </div>
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-medium text-ink-2">
           <li><Link href="/" className="hover:text-brand">서비스 소개</Link></li>
+          <li><Link href="/housing" className="hover:text-brand">주택 유형별 공고</Link></li>
+          <li><Link href="/region" className="hover:text-brand">지역별 공고</Link></li>
+          <li><Link href="/agency/lh" className="hover:text-brand">LH 공고</Link></li>
+          <li><Link href="/housing/youth-safe-house" className="hover:text-brand">청년안심주택</Link></li>
+          <li><Link href="/housing/happy-house" className="hover:text-brand">행복주택</Link></li>
           <li><Link href="/tools/income" className="hover:text-brand">소득 구간 계산기</Link></li>
           <li><Link href="/tools/gajeom" className="hover:text-brand">청약 가점 계산기</Link></li>
           <li><Link href="/privacy" className="hover:text-brand">개인정보처리방침</Link></li>

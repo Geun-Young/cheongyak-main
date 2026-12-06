@@ -25,7 +25,8 @@ export async function generateMetadata(props: PageProps<"/announcements/[id]">):
     `${a.agency.name} ${a.housingType} · ${a.district}${a.units > 0 ? ` · ${a.units.toLocaleString("ko-KR")}세대` : ""} · 접수 ${a.applyStart} ~ ${a.applyEnd}. ` +
     (lines ? `${lines} ` : "") +
     "내 조건으로 신청 자격과 예상 순위를 무료로 계산해 보세요.";
-  const title = `${a.title} 자격·순위 계산`;
+  const isSale = ["민영분양", "공공분양", "신혼희망타운"].includes(a.housingType);
+  const title = isSale ? `${a.title} 청약 일정·분양 자격` : `${a.title} 자격·순위 계산`;
   return {
     title,
     description: description.slice(0, 300),

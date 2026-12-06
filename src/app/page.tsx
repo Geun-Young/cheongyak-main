@@ -11,6 +11,9 @@ import { AnnouncementRow } from "@/components/AnnouncementRow";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ButtonLink, Card, Container } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
+import { Chips } from "@/components/LandingParts";
+import { REGION_FULL, TYPE_GUIDES, ofType, regionHref, typeHref } from "@/lib/landing";
+import { REGIONS } from "@/lib/regions";
 import { ORG_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL, abs } from "@/lib/seo";
 
 const STEPS = [
@@ -202,6 +205,14 @@ export default async function LandingPage() {
           </ul>
         </Container>
       </section>
+
+      <Container className="pt-14 md:pt-20">
+        <h2 className="text-[24px] font-extrabold text-ink md:text-[30px]">유형별·지역별로 둘러보기</h2>
+        <div className="mt-4 flex flex-col gap-3">
+          <Chips links={TYPE_GUIDES.map((g) => ({ href: typeHref(g), label: g.type, count: announcements.filter((a) => ofType(a, g.type)).length }))} />
+          <Chips links={[...REGIONS.map((r) => ({ href: regionHref(r), label: REGION_FULL[r] })), { href: "/agency/lh", label: "LH 공고" }, { href: "/agency/sh", label: "SH 공고" }]} />
+        </div>
+      </Container>
 
       <Container className="py-14 md:py-20">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
