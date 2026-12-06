@@ -28,6 +28,7 @@
   `/llms.txt`(서비스 설명·주택 유형·2026 소득표·접수 중 공고 목록), 홈 JSON-LD(Organization·WebSite·WebApplication·FAQPage), 공고 상세 설명·canonical·BreadcrumbList,
   가점 계산기 FAQ(화면+FAQPage), 소득 계산기에 2026 가구원수별 50~150% 금액표. IndexNow 키 `public/352407cc0bde5b384f84dadb3e9e4195.txt`.
   다시 제출: `node ~/tools/google-api/search-engines.mjs submit https://cheongyak.omaru.kr/ --indexnow-key 352407cc0bde5b384f84dadb3e9e4195`.
+  `/rss.xml`(2026-12-06, 네이버 RSS 제출용): 접수 중·예정 공고 최대 200건을 공고일 최신순으로, 한 시간마다 다시 만든다. 구글은 서비스 계정(`~/.secrets/google-sa.json`)으로 등록·제출한다(만료 없음).
 - **검색 유입용 모아보기(42번, 2026-12-06)**: `lib/landing.ts`(유형 안내 글·지역·기관 주소) + `components/LandingParts.tsx`.
   `/housing`·`/housing/[slug]` 13개 주택 유형(대상·임대료·신청처·FAQ + 접수 중 공고), `/region`·`/region/[slug]` 17개 시도, `/region/[slug]/[type]` 지역×유형(접수 중 0건이면 noindex·사이트맵 제외),
   `/agency/lh`·`/agency/sh`·`/agency/gh`(43번, FAQ 포함). 홈에 「유형별·지역별로 둘러보기」, 푸터 링크. 분양 공고 상세 제목은 「단지명 청약 일정·분양 자격」.
