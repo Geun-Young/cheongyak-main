@@ -18,7 +18,7 @@
  */
 
 // 공공데이터포털 API · 마이홈포털(공고문 PDF) · 청약홈 분양정보(odcloud) · 서울시 청년안심주택 누리집 · SH 인터넷청약
-const ALLOWED_HOSTS = new Set(["apis.data.go.kr", "www.myhome.go.kr", "api.odcloud.kr", "soco.seoul.go.kr", "www.i-sh.co.kr"]);
+const ALLOWED_HOSTS = new Set(["apis.data.go.kr", "www.myhome.go.kr", "api.odcloud.kr", "soco.seoul.go.kr", "www.i-sh.co.kr", "apply.gh.or.kr", "apply-cdn.gh.or.kr"]);
 const FORWARD_REQUEST_HEADERS = ["content-type", "user-agent", "accept"];
 const FORWARD_RESPONSE_HEADERS = ["content-type", "content-disposition"];
 

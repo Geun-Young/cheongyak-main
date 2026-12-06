@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { Chips, Listing, Section } from "@/components/LandingParts";
+import { Chips, FaqList, Listing, Section } from "@/components/LandingParts";
 import { ButtonLink, Card, Container, PageTitle } from "@/components/ui";
 import { getAnnouncements } from "@/lib/data/announcements";
 import { AGENCY_PAGES, TYPE_GUIDES, agencyBySlug, ofType, typeHref } from "@/lib/landing";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd } from "@/lib/seo";
 
 export async function generateMetadata(props: PageProps<"/agency/[slug]">): Promise<Metadata> {
   const ag = agencyBySlug((await props.params).slug);
@@ -22,6 +22,7 @@ export default async function AgencyPage(props: PageProps<"/agency/[slug]">) {
   return (
     <Container className="py-6 md:py-10">
       <JsonLd data={breadcrumbLd([{ name: "홈", path: "/" }, { name: ag.name, path: `/agency/${ag.slug}` }])} />
+      {ag.faq && <JsonLd data={faqLd(ag.faq)} />}
       <PageTitle title={ag.headline} lead={ag.intro} />
       {types.length > 0 && (
         <Section title="유형별">
@@ -39,6 +40,11 @@ export default async function AgencyPage(props: PageProps<"/agency/[slug]">) {
           </ButtonLink>
         </Card>
       </Section>
+      {ag.faq && (
+        <Section title="자주 묻는 질문">
+          <FaqList faq={ag.faq} />
+        </Section>
+      )}
       <Section title="다른 기관">
         <Chips links={AGENCY_PAGES.filter((o) => o.slug !== ag.slug).map((o) => ({ href: `/agency/${o.slug}`, label: o.name }))} />
       </Section>

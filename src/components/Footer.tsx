@@ -8,7 +8,7 @@ export function Footer() {
           <p className="text-[15px] font-bold text-ink">청약순위계산기</p>
           <p className="mt-2 text-[13px] leading-relaxed text-ink-3">
             판정 결과는 입력한 정보로 계산한 참고용이에요. 최종 자격과 순위는 각 공급기관의 심사로
-            정해집니다. 공고 정보 출처: 마이홈포털·LH·SH·청약홈 공공데이터(공공누리 출처표시).
+            정해집니다. 공고 정보 출처: 마이홈포털·LH·SH·GH·청약홈 공공데이터(공공누리 출처표시).
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-medium text-ink-2">
@@ -16,6 +16,7 @@ export function Footer() {
           <li><Link href="/housing" className="hover:text-brand">주택 유형별 공고</Link></li>
           <li><Link href="/region" className="hover:text-brand">지역별 공고</Link></li>
           <li><Link href="/agency/lh" className="hover:text-brand">LH 공고</Link></li>
+          <li><Link href="/agency/gh" className="hover:text-brand">GH 청약센터 공고</Link></li>
           <li><Link href="/housing/youth-safe-house" className="hover:text-brand">청년안심주택</Link></li>
           <li><Link href="/housing/happy-house" className="hover:text-brand">행복주택</Link></li>
           <li><Link href="/tools/income" className="hover:text-brand">소득 구간 계산기</Link></li>

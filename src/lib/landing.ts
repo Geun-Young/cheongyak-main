@@ -3,7 +3,7 @@
  * 안내 글은 제도의 큰 틀만 쓴다. 소득·자산 기준과 거주 기간은 공고·계층마다 달라서
  * 숫자를 단정하지 않고 "공고문 확인"으로 맺는다(판정은 공고 상세 화면이 공고문 조건으로 한다).
  */
-import type { Announcement, HousingType, Region } from "./types";
+import type { AgencyCode, Announcement, HousingType, Region } from "./types";
 import { HOUSING_TYPE_HINT, REGIONS } from "./regions";
 
 export interface TypeGuide {
@@ -232,10 +232,20 @@ export const regionTypeHref = (r: Region, g: TypeGuide) => `/region/${REGION_SLU
 export const inRegion = (a: Announcement, r: Region) => a.region === r;
 export const ofType = (a: Announcement, t: HousingType) => a.housingType === t || a.supplyUnits.some((u) => u.housingType === t);
 
-export const AGENCY_PAGES = [
+export interface AgencyPage {
+  slug: string;
+  code: AgencyCode;
+  name: string;
+  headline: string;
+  keywords: string[];
+  intro: string;
+  faq?: { q: string; a: string }[];
+}
+
+export const AGENCY_PAGES: AgencyPage[] = [
   {
     slug: "lh",
-    code: "LH" as const,
+    code: "LH",
     name: "LH 한국토지주택공사",
     headline: "LH 임대주택·LH 청약 공고 모아보기",
     keywords: ["LH 임대주택", "LH 청약", "LH 행복주택", "LH 국민임대", "LH 청년주택", "LH 공고", "LH 청약플러스"],
@@ -243,11 +253,37 @@ export const AGENCY_PAGES = [
   },
   {
     slug: "sh",
-    code: "SH" as const,
+    code: "SH",
     name: "SH 서울주택도시공사",
     headline: "SH 청약·SH 임대주택 공고 모아보기",
     keywords: ["SH 청약", "SH 임대주택", "SH 행복주택", "SH 장기전세", "SH 매입임대", "SH 인터넷청약"],
     intro: "SH(서울주택도시공사)는 서울에 장기전세·행복주택·국민임대·매입임대 등을 공급하는 서울시 산하 기관이에요. 공고는 SH 인터넷청약에 올라오고, 이 페이지는 지금 접수 중인 공고를 매일 모아요.",
+  },
+  {
+    slug: "gh",
+    code: "GH",
+    name: "GH 경기주택도시공사",
+    headline: "GH 청약센터 공고 모아보기 (경기행복주택·GH 임대주택)",
+    keywords: ["GH청약센터", "GH 청약", "경기주택도시공사", "GH 행복주택", "경기행복주택", "GH 임대주택", "GH 장기전세", "GH 매입임대", "GH 국민임대"],
+    intro: "GH(경기주택도시공사)는 경기도에 경기행복주택·국민임대·장기전세·통합공공임대·매입임대를 공급하는 경기도 산하 기관이에요. 공고는 GH 주택 청약·임대센터에 올라오고, 이 페이지는 지금 접수 중인 공고를 매일 모아요.",
+    faq: [
+      {
+        q: "GH 청약센터 주소는 어디인가요?",
+        a: "GH 주택 청약·임대센터(apply.gh.or.kr)예요. 경기행복주택·국민임대·장기전세·통합공공임대·매입임대 모집공고가 올라오고, 인터넷 청약 신청도 여기서 해요. 대표전화는 1588-0466이에요.",
+      },
+      {
+        q: "GH 공고는 인터넷으로만 신청하나요?",
+        a: "공고마다 온라인 접수 기간과 현장 접수 기간이 따로 적혀 있어요. 인터넷 신청이 되는지, 현장 신청만 되는지는 공고문에서 확인해야 해요.",
+      },
+      {
+        q: "GH 경기행복주택과 LH 행복주택은 다른가요?",
+        a: "둘 다 행복주택이지만 공급 기관이 달라요. 경기행복주택은 GH가 경기도에 공급하고 GH 청약센터에서 신청하고, LH 행복주택은 LH 청약플러스에서 신청해요. 공고도 따로 나와서 각각 확인해야 해요.",
+      },
+      {
+        q: "예비입주자 모집은 무엇인가요?",
+        a: "지금 비어 있는 집이 아니라, 나중에 빈집이 생기면 순서대로 들어갈 대기자를 뽑는 모집이에요. 국민임대 예비입주자 모집은 접수가 하루만 열리기도 하니 날짜를 꼭 확인하세요.",
+      },
+    ],
   },
 ];
 export const agencyBySlug = (slug: string) => AGENCY_PAGES.find((a) => a.slug === slug);

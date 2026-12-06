@@ -14,6 +14,7 @@
     "ingest:applyhome": "tsx scripts/ingest-applyhome.ts",
     "ingest:youthhome": "tsx scripts/ingest-youthhome.ts",
     "ingest:sh": "tsx scripts/ingest-sh.ts",
+    "ingest:gh": "tsx scripts/ingest-gh.ts",
     "rules:applyhome": "tsx scripts/rules-applyhome.ts",
     "extract:conditions": "tsx scripts/extract-conditions.ts",
     "grant-admin": "tsx scripts/grant-admin.ts",

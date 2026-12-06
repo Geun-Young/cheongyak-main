@@ -27,7 +27,7 @@ export interface HowTo {
 const PORTAL: Partial<Record<AgencyCode, { where: string; url: string }>> = {
   LH: { where: "LH청약플러스", url: "https://apply.lh.or.kr" },
   SH: { where: "SH 인터넷청약", url: "https://www.i-sh.co.kr" },
-  GH: { where: "GH 경기주택도시공사", url: "https://www.gh.or.kr" },
+  GH: { where: "GH 주택 청약·임대센터", url: "https://apply.gh.or.kr" },
 };
 
 const CERT = "공동인증서 또는 금융인증서";

@@ -16,6 +16,7 @@ export function contentText(html: string | null): string {
     .replace(/&#39;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&middot;/g, "·")
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCharCode(Number(n)))
     .replace(/\s+/g, " ")
     .trim();
 }

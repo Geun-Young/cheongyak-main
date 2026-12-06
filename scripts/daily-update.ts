@@ -77,6 +77,7 @@ const STEPS: Step[] = [
   { label: "공고 수집(청약홈)", script: "ingest:applyhome" },
   { label: "공고 수집(청년안심주택)", script: "ingest:youthhome" },
   { label: "공고 수집(SH)", script: "ingest:sh" },
+  { label: "공고 수집(GH)", script: "ingest:gh" },
   { label: "판정 규칙(청약홈 민영)", script: "rules:applyhome" },
   { label: "조건 추출", script: "extract:conditions" },
   { label: "자동 승인", script: "approve:drafts", args: ["--apply"] },

@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "어떤 공고가 올라오나요?",
-    a: "마이홈포털의 LH·지방 도시공사 임대(국민임대·행복주택·매입임대·영구임대·전세임대 등), 청약홈의 아파트 분양(민영·공공분양·신혼희망타운), 서울시 청년안심주택 누리집의 청년안심주택(공공·민간임대), SH 인터넷청약의 서울 임대(장기전세·행복주택·매입임대 등) 공고예요. 하루 두 번 새로 가져와요.",
+    a: "마이홈포털의 LH·지방 도시공사 임대(국민임대·행복주택·매입임대·영구임대·전세임대 등), 청약홈의 아파트 분양(민영·공공분양·신혼희망타운), 서울시 청년안심주택 누리집의 청년안심주택(공공·민간임대), SH 인터넷청약의 서울 임대(장기전세·행복주택·매입임대 등), GH 청약센터의 경기 임대(경기행복주택·국민임대·장기전세·매입임대 등) 공고예요. 하루 두 번 새로 가져와요.",
   },
 ];
 
@@ -210,7 +210,7 @@ export default async function LandingPage() {
         <h2 className="text-[24px] font-extrabold text-ink md:text-[30px]">유형별·지역별로 둘러보기</h2>
         <div className="mt-4 flex flex-col gap-3">
           <Chips links={TYPE_GUIDES.map((g) => ({ href: typeHref(g), label: g.type, count: announcements.filter((a) => ofType(a, g.type)).length }))} />
-          <Chips links={[...REGIONS.map((r) => ({ href: regionHref(r), label: REGION_FULL[r] })), { href: "/agency/lh", label: "LH 공고" }, { href: "/agency/sh", label: "SH 공고" }]} />
+          <Chips links={[...REGIONS.map((r) => ({ href: regionHref(r), label: REGION_FULL[r] })), { href: "/agency/lh", label: "LH 공고" }, { href: "/agency/sh", label: "SH 공고" }, { href: "/agency/gh", label: "GH 공고" }]} />
         </div>
       </Container>
 
